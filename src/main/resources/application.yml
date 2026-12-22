@@ -1,0 +1,20 @@
+spring:
+  application.name: document-qa-demo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/docqa}
+    username: ${DB_USER:docqa}
+    password: ${DB_PASSWORD:docqa}
+  mvc.problemdetails.enabled: true
+
+management:
+  endpoints.web.exposure.include: health
+
+app:
+  retrieval:
+    max-passages: 4
+    # Cosine similarity below this counts as "not about the question".
+    min-score: 0.3
+  ai:
+    # Written answers are on when an API key is set. Without one the app returns the matching passages only.
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ANSWER_MODEL:claude-opus-5-6}
